@@ -38,6 +38,9 @@ If you use OpenID Connect, the redirect URL includes the prefix:
 ## How it works
 
 - `UsePathBase` on the server, plus a middleware that adds the prefix to redirects.
+  `UseAuthentication` is called explicitly right after it: the implicit one runs first in the
+  pipeline, before the prefix is stripped, and API keys are only accepted on paths starting
+  with `/api`.
 - A tag helper adds the prefix to `src`/`href` attributes, including stored paths (vehicle
   images, attachments, logos).
 - In the browser, a jQuery `ajaxPrefilter` covers every request; navigations go through

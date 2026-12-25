@@ -148,6 +148,9 @@ var app = builder.Build();
 
 //configure the HTTP request pipeline.
 app.UseBasePath(builder.Configuration["LUBELOGGER_BASE_PATH"]);
+//explicit, so the implicit one (added at the very start of the pipeline) does not run before UseBasePath strips the prefix:
+//the API key check looks at Request.Path.
+app.UseAuthentication();
 app.UseExceptionHandler("/Error");
 app.UseStatusCodePagesWithReExecute("/Error/{0}");
 
